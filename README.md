@@ -1,0 +1,1 @@
+Cambios en tarjetas de aprendizaje cambiar en mocks.
