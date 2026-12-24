@@ -4,10 +4,10 @@
 
 .tarjeta {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 320px;
-  min-height: 460px;
+  top: 20px;
+  left: 20px;
+  width: calc(100% - 40px);
+  height: calc(100% - 40px);
   box-sizing: border-box;
   border: 10px solid #f8d12f;
   border-radius: 18px;
@@ -23,6 +23,9 @@
   transition: transform .35s ease, opacity .35s ease;
   pointer-events: none;
   overflow: hidden;
+  transform:
+    translate(calc(var(--card-offset, 0) * 6px), calc(var(--card-offset, 0) * 8px))
+    rotate(calc(var(--card-offset, 0) * 2deg));
 }
 
 .tarjeta::before {
@@ -92,4 +95,43 @@
   text-align: center;
   font-weight: 800;
   letter-spacing: 0.02em;
+}
+
+@media (max-width: 480px) {
+  .tarjeta {
+    top: 10px;
+    left: 10px;
+    width: calc(100% - 20px);
+    height: calc(100% - 20px);
+    border-width: 7px;
+    border-radius: 14px;
+    padding: 0.9rem;
+    transform:
+      translate(calc(var(--card-offset, 0) * 3px), calc(var(--card-offset, 0) * 5px))
+      rotate(calc(var(--card-offset, 0) * 1deg));
+  }
+
+  .tarjeta::before {
+    margin-bottom: 0.5rem;
+  }
+
+  .tarjeta h2 {
+    margin: 0.45rem 0;
+  }
+
+  .tarjeta h2:first-of-type {
+    min-height: 52px;
+    padding: 0.45rem;
+    font-size: clamp(1rem, 5vw, 1.2rem);
+  }
+
+  .tarjeta h2:last-of-type {
+    padding-top: 0.65rem;
+    font-size: clamp(0.95rem, 4.5vw, 1.1rem);
+  }
+
+  .pista {
+    margin-top: 0.65rem;
+    font-size: 0.8rem;
+  }
 }

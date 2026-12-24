@@ -1,10 +1,15 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
 .mazo {
   position: relative;
-  width: 360px;
-  height: 480px;
-  margin: 2rem auto;
-  padding: 1.25rem;
-  box-sizing: content-box;
+  width: min(360px, calc(100vw - 32px));
+  height: clamp(430px, 72dvh, 480px);
+  margin: 1.5rem auto;
+  padding: 20px;
+  box-sizing: border-box;
   border: 1px solid rgb(255 255 255 / 80%);
   border-radius: 24px;
   background:
@@ -21,14 +26,18 @@
   text-align: center;
   font-weight: bold;
   color: #555;
+  margin: 0.75rem 16px 1.5rem;
 }
 
 .fin {
   text-align: center;
-  margin-top: 3rem;
+  width: min(360px, calc(100vw - 32px));
+  margin: 3rem auto;
+  padding: 0 16px;
 }
 
 .fin button {
+  min-height: 44px;
   padding: .6rem 1.2rem;
   border: none;
   border-radius: 8px;
@@ -37,3 +46,28 @@
   cursor: pointer;
 }
 .fin button:hover { background: #1565c0; }
+
+@media (max-width: 480px) {
+  .mazo {
+    width: calc(100vw - 16px);
+    height: clamp(440px, 76dvh, 560px);
+    margin: 12px auto;
+    padding: 12px;
+    border-radius: 18px;
+  }
+
+  .contador {
+    font-size: 0.95rem;
+  }
+
+  .fin {
+    width: calc(100vw - 24px);
+    margin-top: 2rem;
+  }
+}
+
+@media (max-width: 360px), (max-height: 600px) {
+  .mazo {
+    height: clamp(420px, 70dvh, 440px);
+  }
+}

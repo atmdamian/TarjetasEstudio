@@ -11,7 +11,7 @@
   [class.tipo-planta]="tipoTarjeta === 'tipo-planta'"
   [class.tipo-fuego]="tipoTarjeta === 'tipo-fuego'"
   [class.tipo-acero]="tipoTarjeta === 'tipo-acero'"
-  [style.transform]="'translate(' + offset * 6 + 'px,' + offset * 8 + 'px) rotate(' + offset * 2 + 'deg)'"
+  [style.--card-offset]="offset"
   [style.zIndex]="100 - offset"
   (click)="onClick()"
 >
