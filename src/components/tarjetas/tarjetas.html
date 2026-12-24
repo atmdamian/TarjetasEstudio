@@ -1,0 +1,22 @@
+<div
+  class="tarjeta"
+  [class.superior]="esSuperior"
+  [class.descartando]="descartando"
+  [class.tipo-agua]="tipoTarjeta === 'tipo-agua'"
+  [class.tipo-psiquico]="tipoTarjeta === 'tipo-psiquico'"
+  [class.tipo-roca]="tipoTarjeta === 'tipo-roca'"
+  [class.tipo-electrico]="tipoTarjeta === 'tipo-electrico'"
+  [class.tipo-bola]="tipoTarjeta === 'tipo-bola'"
+  [class.tipo-hada]="tipoTarjeta === 'tipo-hada'"
+  [class.tipo-planta]="tipoTarjeta === 'tipo-planta'"
+  [class.tipo-fuego]="tipoTarjeta === 'tipo-fuego'"
+  [class.tipo-acero]="tipoTarjeta === 'tipo-acero'"
+  [style.transform]="'translate(' + offset * 6 + 'px,' + offset * 8 + 'px) rotate(' + offset * 2 + 'deg)'"
+  [style.zIndex]="100 - offset"
+  (click)="onClick()"
+>
+
+  <h2>{{ tarjeta.pregunta }}</h2>
+  <h2>{{ tarjeta.respuesta }}</h2>
+  <p class="pista">Haz clic para descartar</p>
+</div>

@@ -1,0 +1,19 @@
+@if (!terminado) {
+  <div class="mazo">
+    @for (t of visibles; track t.id; let i = $index) {
+      <app-tarjetas
+        [tarjeta]="t"
+        [offset]="i"
+        [esSuperior]="i === 0"
+        (descartar)="onDescartar($event)">
+      </app-tarjetas>
+    }
+  </div>
+  <p class="contador">Quedan {{ tarjetas.length }} de {{ total }}</p>
+} @else {
+  <div class="fin">
+    <h2>🎉 ¡Terminaste de estudiar!</h2>
+    <p>Repasaste las {{ total }} tarjetas.</p>
+    <button (click)="reiniciar()">Estudiar de nuevo</button>
+  </div>
+}

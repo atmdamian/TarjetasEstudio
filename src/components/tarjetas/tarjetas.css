@@ -1,0 +1,95 @@
+:host {
+  display: block;
+}
+
+.tarjeta {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 320px;
+  min-height: 460px;
+  box-sizing: border-box;
+  border: 10px solid #f8d12f;
+  border-radius: 18px;
+  padding: 1.25rem;
+  background:
+    radial-gradient(circle at 20% 20%, rgb(255 255 255 / 75%) 0 4px, transparent 5px),
+    radial-gradient(circle at 80% 30%, rgb(255 255 255 / 55%) 0 5px, transparent 6px),
+    linear-gradient(135deg, #fff6c7 0%, #a7dcf4 48%, #f6b9c6 100%);
+  box-shadow:
+    inset 0 0 0 4px #fff,
+    inset 0 0 0 6px #d1ad16,
+    0 8px 18px rgb(38 45 74 / 22%);
+  transition: transform .35s ease, opacity .35s ease;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.tarjeta::before {
+  content: "CARTA DE ESTUDIO";
+  display: block;
+  margin: -0.25rem 0 1rem;
+  color: #1f3b73;
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+  border-bottom: 3px solid rgb(31 59 115 / 18%);
+  padding-bottom: 0.5rem;
+}
+
+.tarjeta.superior {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.tarjeta.descartando {
+  transform: translate(240px, -140px) rotate(28deg) !important;
+  opacity: 0;
+}
+
+.tarjeta h2 {
+  margin: 0.8rem 0;
+  color: #243b68;
+  text-align: center;
+  text-shadow: none;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.tarjeta h2:first-of-type {
+  min-height: 64px;
+  display: grid;
+  align-items: center;
+  padding: 0.6rem;
+  border: 3px solid rgb(255 255 255 / 75%);
+  border-radius: 10px;
+  background: rgb(255 255 255 / 45%);
+  color: #102a56;
+  font-size: clamp(1.25rem, 3vw, 1.35rem);
+  font-weight: 800;
+  letter-spacing: 0.025em;
+  line-height: 1.45;
+  background: rgb(255 255 255 / 88%);
+}
+
+.tarjeta h2:last-of-type {
+  color: #5d1634;
+  font-size: clamp(1.2rem, 3vw, 1.28rem);
+  font-weight: 800;
+  border-top: 3px solid rgb(93 22 52 / 30%);
+  padding: 1rem 0.35rem 0;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+}
+
+.pista {
+  font-size: 0.9rem;
+  color: #263d63;
+  margin-top: 1.25rem;
+  text-align: center;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}

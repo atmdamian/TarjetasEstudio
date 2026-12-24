@@ -1,8 +1,9 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Mazo } from '../components/mazo/mazo';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, Mazo],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
