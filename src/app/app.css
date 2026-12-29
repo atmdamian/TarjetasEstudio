@@ -7,51 +7,29 @@
     #f3f6fa;
 }
 
-.app-header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  padding: 0.85rem 1.25rem;
-  border-bottom: 1px solid rgb(255 255 255 / 12%);
-  background: rgb(11 37 69 / 96%);
-  box-shadow: 0 8px 24px rgb(15 23 42 / 18%);
-  backdrop-filter: blur(14px);
-}
-
-.app-nav {
-  display: flex;
-  max-width: 1120px;
-  margin: 0 auto;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.65rem;
-}
-
-.nav-button {
-  display: inline-flex;
+.download-button {
+  display: block;
   min-height: 44px;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgb(255 255 255 / 55%);
+  margin: 1.5rem auto 2.5rem;
+  border: 0;
   border-radius: 12px;
   padding: 0.65rem 1.1rem;
-  background: transparent;
+  background: #2563eb;
   color: #fff;
   font: inherit;
-  font-size: 0.92rem;
   font-weight: 700;
-  text-decoration: none;
   cursor: pointer;
-  transition: background 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
 }
 
-.nav-button:hover,
-.nav-button:focus-visible {
-  background: #fff;
+.study-section {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.study-section h2 {
   color: #0b2545;
-  box-shadow: 0 6px 18px rgb(0 0 0 / 18%);
-  transform: translateY(-1px);
-  outline: none;
 }
 
 .confirmacion-fondo {
@@ -132,28 +110,11 @@
 }
 
 @media (max-width: 600px) {
-  .app-header {
-    padding: 0.65rem;
-  }
-
-  .app-nav {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .nav-button {
-    min-height: 42px;
-    padding: 0.55rem 0.7rem;
-    font-size: 0.82rem;
-  }
-
-  .nav-button:last-child {
-    grid-column: 1 / -1;
-  }
+  .download-button { width: calc(100% - 2rem); }
 }
 
 @media print {
-  .app-header {
+  .download-button {
     display: none;
   }
 
