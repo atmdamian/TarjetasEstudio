@@ -1,1 +1,24 @@
-<app-mazo></app-mazo>
+<header class="app-header">
+  <nav class="app-nav" aria-label="Navegación principal">
+    <a class="nav-button" routerLink="/cv">Experiencia profesional</a>
+    <a class="nav-button" routerLink="/estudiar">Flashcards de Estudio</a>
+    <button class="nav-button" type="button" (click)="solicitarDescarga()">Descargar CV en PDF</button>
+  </nav>
+</header>
+
+<main>
+  <router-outlet></router-outlet>
+</main>
+
+@if (mostrarConfirmacion) {
+  <div class="confirmacion-fondo" (click)="cancelarDescarga()">
+    <div class="confirmacion" role="dialog" aria-modal="true" aria-labelledby="confirmacion-titulo" (click)="$event.stopPropagation()">
+      <h2 id="confirmacion-titulo">Descargar CV</h2>
+      <p>¿Desea descargar el CV en PDF?</p>
+      <div class="confirmacion-actions">
+        <button type="button" class="confirmacion-si" (click)="confirmarDescarga()">Sí</button>
+        <button type="button" class="confirmacion-no" (click)="cancelarDescarga()">No</button>
+      </div>
+    </div>
+  </div>
+}
