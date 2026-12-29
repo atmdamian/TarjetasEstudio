@@ -51,6 +51,33 @@
 }
 .fin button:hover { background: #1d4ed8; }
 
+.consejos-entrevista {
+  max-width: 720px;
+  margin: 1.5rem auto;
+  padding: 1.25rem;
+  border: 1px solid #dbe4ee;
+  border-radius: 16px;
+  background: #f8fbff;
+  text-align: left;
+}
+
+.consejos-entrevista h3 {
+  margin-top: 0;
+  color: #0b2545;
+}
+
+.consejos-entrevista ul {
+  margin-bottom: 0;
+  padding-left: 1.25rem;
+  color: #475569;
+  line-height: 1.6;
+}
+
+.consejos-entrevista p,
+.consejos-entrevista h3 {
+  text-align: center;
+}
+
 @media (max-width: 480px) {
   .mazo {
     width: calc(100vw - 16px);

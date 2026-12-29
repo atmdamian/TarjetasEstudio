@@ -54,7 +54,11 @@
   </section>
 
   <section id="estudio" class="estudio" aria-labelledby="titulo-estudio">
-    <h2 id="titulo-estudio">Flashcards de Estudio</h2>
+    <aside class="consejos-entrevista" aria-labelledby="titulo-consejos">
+      <h3 id="titulo-consejos">Tu cerebro también hace deploy 🚀</h3>
+      <p><strong>Repasa, desliza y compila conocimiento antes de tu próxima entrevista.</strong></p>
+      
+    </aside>
     @if (!terminado) {
       <div class="mazo">
         @for (t of visibles; track t.id; let i = $index) {
@@ -76,9 +80,18 @@
     }
   </section>
 
-  <section id="descarga" class="descarga" aria-label="Descargar curriculum">
+  <section id="estudio" class="estudio" aria-labelledby="titulo-estudio">
+    <aside class="consejos-entrevista" aria-labelledby="titulo-consejos">
+       <h3 id="ttitulo-consejos">¿Buscas a tu próximo gran talento? Está a un clic.</h3>
+      <p><strong>Descarga mi CV y descubre cómo puedo sumar valor a tu equipo desde el primer día. 🎉</strong></p>
+    </aside>
+
+    <section id="descarga" class="descarga" aria-label="Descargar curriculum">
     <button type="button" (click)="solicitarDescarga()">Descargar CV en PDF</button>
   </section>
+  </section>
+
+  
 </main>
 
 @if (mostrarConfirmacion) {
