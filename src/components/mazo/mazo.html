@@ -1,19 +1,95 @@
-@if (!terminado) {
-  <div class="mazo">
-    @for (t of visibles; track t.id; let i = $index) {
-      <app-tarjetas
-        [tarjeta]="t"
-        [offset]="i"
-        [esSuperior]="i === 0"
-        (descartar)="onDescartar($event)">
-      </app-tarjetas>
+<main class="pagina">
+  <section id="cv" class="cv" aria-label="Curriculum vitae">
+    <aside class="sidebar">
+      <div class="foto"><img [src]="cv.fotoUrl" alt="Foto de perfil de Damian Atanacio Mendiola"></div>
+      <h1 class="nombre">@for (linea of lineasNombre(); track linea) { <span>{{ linea }}</span> }</h1>
+      <div class="divisor"></div>
+      <h2>CONTACTO</h2>
+      <ul class="contacto">
+        <li><span>☎</span><a [href]="'tel:' + cv.telefono" class="contacto-link">{{ cv.telefono }}</a></li>
+        <li><span>✉</span><a [href]="'mailto:' + cv.email" class="contacto-link">{{ cv.email }}</a></li>
+        <li><span>⌖</span><a class="ubicacion-link" href="https://www.google.com/maps/search/?api=1&query=Jiquipilco%2C%20Estado%20de%20M%C3%A9xico%2C%20M%C3%A9xico" target="_blank" rel="noopener noreferrer">{{ cv.ubicacion }}</a></li>
+      </ul>
+      <div class="divisor"></div>
+      <h2>FORMACIÓN</h2>
+      @for (f of cv.formacion; track f.titulo) {
+        <div class="formacion-item"><p class="institucion">{{ f.institucion }}</p><p class="titulo">{{ f.titulo }}</p></div>
+      }
+      <div class="divisor"></div>
+      <h2>HABILIDADES</h2>
+      <ul class="habilidades">@for (h of cv.habilidades; track h.nombre) { <li>{{ h.nombre }}</li> }</ul>
+      <div class="divisor"></div>
+      <h2>NUEVOS APRENDIZAJES</h2>
+      @for (i of cv.idiomas; track i.nombre) {
+        <div class="idioma" [class.seleccionado]="aprendizajeSeleccionado === i.nombre">
+          <span>{{ i.nombre }}</span>
+          <button class="barra" type="button" (click)="seleccionarAprendizaje(i.nombre)" [attr.aria-label]="'Mostrar progreso de ' + i.nombre">
+            <div class="relleno" [style.width.%]="i.nivel"></div>
+          </button>
+          @if (aprendizajeSeleccionado === i.nombre) { <span aria-label="Estudiando">🧐</span> }
+        </div>
+      }
+      <div class="divisor"></div>
+      <h2>HERRAMIENTAS</h2>
+      <ul class="herramientas">@for (h of cv.herramientas; track h) { <li>{{ h }}</li> }</ul>
+    </aside>
+    <main class="cv-main">
+      <h2 class="rol">{{ cv.rol }}</h2>
+      <section>
+        <h3 class="seccion-titulo">EXPERIENCIA</h3>
+        <p class="perfil">{{ cv.perfil }}</p>
+        @for (exp of cv.experiencias; track exp.empresa) {
+          <article class="exp-item">
+            <p class="empresa-periodo">{{ exp.empresa }} | {{ exp.periodo }}</p>
+            <p class="puesto">{{ exp.puesto }}</p>
+            @if (exp.proyecto) { <p class="proyecto">{{ exp.proyecto }}</p> }
+            @if (exp.descripcion) { <p class="descripcion">{{ exp.descripcion }}</p> }
+            @if (exp.bullets?.length) {
+              <ul class="bullets">@for (b of exp.bullets; track b) { <li>{{ b }}</li> }</ul>
+            }
+          </article>
+        }
+      </section>
+    </main>
+  </section>
+
+  <section id="estudio" class="estudio" aria-labelledby="titulo-estudio">
+    <h2 id="titulo-estudio">Flashcards de Estudio</h2>
+    @if (!terminado) {
+      <div class="mazo">
+        @for (t of visibles; track t.id; let i = $index) {
+          <app-tarjetas
+            [tarjeta]="t"
+            [offset]="i"
+            [esSuperior]="i === 0"
+            (descartar)="onDescartar($event)">
+          </app-tarjetas>
+        }
+      </div>
+      <p class="contador">Quedan {{ tarjetas.length }} de {{ total }}</p>
+    } @else {
+      <div class="fin">
+        <h2>🎉 ¡Terminaste de estudiar!</h2>
+        <p>Repasaste las {{ total }} tarjetas.</p>
+        <button (click)="reiniciar()">Estudiar de nuevo</button>
+      </div>
     }
-  </div>
-  <p class="contador">Quedan {{ tarjetas.length }} de {{ total }}</p>
-} @else {
-  <div class="fin">
-    <h2>🎉 ¡Terminaste de estudiar!</h2>
-    <p>Repasaste las {{ total }} tarjetas.</p>
-    <button (click)="reiniciar()">Estudiar de nuevo</button>
+  </section>
+
+  <section id="descarga" class="descarga" aria-label="Descargar curriculum">
+    <button type="button" (click)="solicitarDescarga()">Descargar CV en PDF</button>
+  </section>
+</main>
+
+@if (mostrarConfirmacion) {
+  <div class="confirmacion-fondo" (click)="cancelarDescarga()">
+    <div class="confirmacion" role="dialog" aria-modal="true" aria-labelledby="confirmacion-titulo" (click)="$event.stopPropagation()">
+      <h2 id="confirmacion-titulo">Descargar CV</h2>
+      <p>¿Desea descargar el CV en PDF?</p>
+      <div class="confirmacion-actions">
+        <button type="button" class="confirmacion-si" (click)="confirmarDescarga()">Sí</button>
+        <button type="button" class="confirmacion-no" (click)="cancelarDescarga()">No</button>
+      </div>
+    </div>
   </div>
 }
